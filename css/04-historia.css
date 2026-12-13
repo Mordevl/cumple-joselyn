@@ -1,0 +1,41 @@
+/* HISTORIA - linea de tiempo, capitulos y polaroids */
+
+/* ---------- HISTORIA ---------- */
+.historia{background:linear-gradient(180deg,var(--bg-2) 0%, var(--bg) 100%)}
+.historia-head{text-align:center;padding:90px 22px 30px}
+.historia-head h2{font-size:clamp(2rem,5vw,3.2rem)}
+.historia-head p{color:var(--muted);margin-top:8px}
+.timeline{position:relative;max-width:1100px;margin:0 auto;padding:20px 18px 60px}
+.timeline::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:3px;border-radius:3px;
+  background:repeating-linear-gradient(to bottom,var(--blue) 0 12px,transparent 12px 24px);opacity:.6}
+.capitulo{position:relative;padding:0 0 70px 76px}
+.capitulo .num{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-left:18px;
+  font:700 1.05rem var(--display);color:#fff;background:linear-gradient(135deg,var(--blue-d),var(--blue-2));
+  box-shadow:0 0 0 6px var(--bg-2),0 8px 20px -6px rgba(79,152,224,.8)}
+.capitulo:nth-child(even) .num{background:linear-gradient(135deg,var(--tan-d),var(--tan));box-shadow:0 0 0 6px var(--bg-2),0 8px 20px -6px rgba(214,162,106,.7)}
+.cap-card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:28px 26px 30px;
+  box-shadow:0 24px 50px -28px rgba(0,0,0,.7)}
+.cap-card h3{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.cap-card .fecha{display:inline-block;margin-top:6px;font-weight:800;font-size:.8rem;color:var(--tan);letter-spacing:.06em;text-transform:uppercase}
+.cap-card p.txt{margin-top:10px;color:var(--muted);max-width:640px;font-size:1.05rem}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:linear-gradient(135deg,var(--blue-d),var(--blue-2));color:#fff;
+  font-weight:800;font-size:.85rem;padding:6px 14px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(79,152,224,.9)}
+.capitulo.destacado .cap-card{border-color:var(--blue-2);box-shadow:0 0 0 2px rgba(111,177,238,.5),0 0 50px -8px rgba(79,152,224,.7),0 24px 50px -28px rgba(0,0,0,.7)}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px 18px;margin-top:26px}
+.polaroid{background:#F4F1EC;padding:10px 10px 14px;border-radius:6px;box-shadow:0 16px 30px -14px rgba(0,0,0,.75);
+  transform:rotate(var(--rot,0deg));transition:transform .25s ease, box-shadow .25s;position:relative}
+.polaroid::before{content:"";position:absolute;top:-10px;left:50%;width:64px;height:20px;transform:translateX(-50%) rotate(-3deg);
+  background:rgba(111,177,238,.7);border-radius:3px}
+.galeria .polaroid:nth-child(even)::before{background:rgba(214,162,106,.7)}
+.polaroid:hover{transform:rotate(0) scale(1.04);z-index:2}
+.polaroid .frame{aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#E3E8EF}
+.polaroid img{width:100%;height:100%;object-fit:cover}
+.polaroid.ok{cursor:zoom-in}
+.polaroid figcaption{font:500 .95rem var(--display);color:#4A5A72;text-align:center;margin-top:8px;min-height:1.2em}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--blue-d);
+  border:2px dashed #9DB6D3;border-radius:3px;font-weight:700;font-size:.85rem;text-align:center;padding:10px;
+  background:repeating-linear-gradient(45deg,#EEF3F9 0 10px,#E4ECF5 10px 20px)}
+.ph svg{width:34px;height:34px;opacity:.75}
+.ph small{font-weight:600;opacity:.7;font-size:.72rem;word-break:break-all}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1;transform:none}

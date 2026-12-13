@@ -1,0 +1,16 @@
+# Basura del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+._*
+
+# Fotos en formato iPhone: el navegador no las muestra, hay que convertirlas a JPG
+*.heic
+*.HEIC
+*.heif
+*.HEIF
+
+# Respaldos y temporales
+*.bak
+*.tmp
+*~

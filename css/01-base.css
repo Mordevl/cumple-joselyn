@@ -1,0 +1,18 @@
+/* BASE - variables de color, reset, tipografia y lienzo de efectos */
+
+:root{
+  --bg:#121D33; --bg-2:#18284A; --panel:#1F3358; --panel-2:#26406B; --line:#335383;
+  --blue:#4F98E0; --blue-2:#6FB1EE; --blue-l:#A8D4F7; --blue-d:#2E6DB0;
+  --tan:#D6A26A; --tan-d:#A9733F; --lilac:#A99BE6;
+  --text:#EEF3FA; --muted:#A7B7CF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--text-font);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+body.locked{overflow:hidden;height:100svh}
+h1,h2,h3{font-family:var(--display);line-height:1.1}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue-l);outline-offset:3px;border-radius:10px}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:100}
