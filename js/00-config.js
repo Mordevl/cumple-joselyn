@@ -14,7 +14,7 @@ const SECCIONES = [
     titulo: 'Nuestra primera salida',
     fecha: '',                    // ej: '24/05/2026'
     texto: 'La primera vez que nos vimos en persona. Los nervios, las risas y esa sensación de que esto iba para algo bonito.',
-    fotos: 4,
+    fotos: 2,
     pies: []
   },
   {
@@ -22,7 +22,7 @@ const SECCIONES = [
     titulo: 'La segunda salida',
     fecha: '',
     texto: 'Ya no eran nervios, eran ganas de volver a verte. Aquí empezó a sentirse fácil estar contigo.',
-    fotos: 4,
+    fotos: 3,
     pies: []
   },
   {
@@ -30,7 +30,7 @@ const SECCIONES = [
     titulo: 'La tercera salida',
     fecha: '',
     texto: 'A la tercera ya teníamos nuestros propios chistes. De esas salidas que uno no quiere que se acaben.',
-    fotos: 4,
+    fotos: 5,
     pies: []
   },
   {
@@ -38,7 +38,7 @@ const SECCIONES = [
     titulo: 'El día de entrenamiento',
     fecha: '',
     texto: 'El día que entrenamos juntos. Entre el cansancio y las risas, terminó siendo uno de mis días favoritos.',
-    fotos: 4,
+    fotos: 6,
     pies: []
   },
   {
@@ -46,7 +46,7 @@ const SECCIONES = [
     titulo: 'El jueves que me enamoré de ti',
     fecha: '',
     texto: 'Ese jueves fue distinto. No sé exactamente en qué momento pasó, pero ese día me enamoré de ti.',
-    fotos: 4,
+    fotos: 3,
     pies: [],
     destacado: '✦ El día que me enamoré de ti'
   },
@@ -55,7 +55,7 @@ const SECCIONES = [
     titulo: 'El evento del sofá',
     fecha: '',
     texto: 'El famoso evento del sofá. No hace falta decir más: tú y yo sabemos.',
-    fotos: 4,
+    fotos: 8,
     pies: []
   }
 ];
