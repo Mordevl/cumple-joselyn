@@ -878,15 +878,24 @@ const FX = (() => {
     }
     fijo.fin();
 
-    let W, H, cols, rows, zb, chr, lumb, pidb, grb, dpr, FS, CW, CH, off, offx, img, estrellas = [], estrellaColor = [];
+    let W, H, cols, rows, zb, chr, lumb, pidb, grb, dpr, cwPx, chPx, atlas, FS, CW, CH, off, offx, img, estrellas = [], estrellaColor = [];
     function medir(){
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = cv.clientWidth; H = cv.clientHeight || W;
       cv.width = W*dpr; cv.height = H*dpr;
       FS = esRamo ? (W < 480 ? 3.1 : 3.6) : 4.5;
-      ctx.font = `${FS}px ui-monospace, Consolas, Menlo, monospace`;
-      CW = ctx.measureText('M').width || FS*0.6; CH = FS*1.15;
-      cols = Math.max(10, Math.floor(W/CW)); rows = Math.max(10, Math.floor(H/CH));
+      // Celdas de tamaño fijo en píxeles reales: no depende de la fuente de cada celular
+      cwPx = Math.max(2, Math.round(FS*0.6*dpr)); chPx = Math.max(3, Math.round(FS*1.15*dpr));
+      CW = cwPx/dpr; CH = chPx/dpr;
+      cols = Math.max(10, Math.floor(W*dpr/cwPx)); rows = Math.max(10, Math.floor(H*dpr/chPx));
+      // Atlas: cada carácter dibujado una sola vez, centrado en su celda
+      atlas = document.createElement('canvas'); atlas.width = cwPx*NR; atlas.height = chPx;
+      const ax = atlas.getContext('2d');
+      ax.fillStyle = '#fff'; ax.textAlign = 'center'; ax.textBaseline = 'middle';
+      let fsz = chPx*0.95; ax.font = `${fsz}px ui-monospace, Menlo, Consolas, 'Courier New', monospace`;
+      const anch = Math.max(...CODIGOS.map(c => ax.measureText(String.fromCharCode(c)).width));
+      if (anch > cwPx){ fsz *= cwPx/anch; ax.font = `${fsz}px ui-monospace, Menlo, Consolas, 'Courier New', monospace`; }
+      for (let i=0;i<NR;i++) ax.fillText(String.fromCharCode(CODIGOS[i]), i*cwPx + cwPx/2, chPx/2 + 0.5);
       zb = new Float32Array(cols*rows); chr = new Uint8Array(cols*rows); lumb = new Uint8Array(cols*rows); pidb = new Uint8Array(cols*rows); grb = new Uint16Array(cols*rows);
       off = document.createElement('canvas'); off.width = cols; off.height = rows; offx = off.getContext('2d', {willReadFrequently:true});
       img = offx.createImageData(cols, rows);
@@ -896,7 +905,9 @@ const FX = (() => {
       for (let i=0;i<Math.round(cols*rows/140);i++)
         estrellas.push({ k: ((Math.random()*rows)|0)*cols + ((Math.random()*cols)|0), c: tonos[(Math.random()*tonos.length)|0], v: 0.8 + Math.random()*2.5, f: Math.random()*6.3 });
     }
-    medir(); addEventListener('resize', medir);
+    medir();
+    let anchoPrevio = cv.clientWidth;
+    addEventListener('resize', () => { if (cv.clientWidth !== anchoPrevio){ anchoPrevio = cv.clientWidth; medir(); } });
 
     const Lv = (() => { const v = [-0.6, 0.7, -0.4], m = Math.hypot(...v); return v.map(x => x/m); })();
     const D = esRamo ? 9 : 6;
@@ -964,22 +975,18 @@ const FX = (() => {
       pintar();
     }
 
-    // Pinta: primero las letras en blanco (una línea por fila) y luego las tiñe con la imagen de colores
+    // Pinta: cada carácter en su celda exacta (desde el atlas) y luego los tiñe con la imagen de colores
     function pintar(){
-      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.setTransform(1,0,0,1,0,0);
       ctx.globalCompositeOperation = 'source-over';
-      ctx.clearRect(0,0,W,H);
-      ctx.font = `${FS}px ui-monospace, Consolas, Menlo, monospace`;
-      ctx.textBaseline = 'top'; ctx.fillStyle = '#fff';
-      const fila = new Array(cols);
-      for (let r=0;r<rows;r++){ let hay = false; const base = r*cols;
-        for (let x=0;x<cols;x++){ const v = chr[base+x]; if (v){ fila[x] = CODIGOS[v-1]; hay = true; } else fila[x] = 32; }
-        if (hay) ctx.fillText(String.fromCharCode.apply(null, fila), 0, r*CH);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.imageSmoothingEnabled = false;
+      for (let r=0;r<rows;r++){ const base = r*cols, y = r*chPx;
+        for (let x=0;x<cols;x++){ const v = chr[base+x]; if (v) ctx.drawImage(atlas, (v-1)*cwPx, 0, cwPx, chPx, x*cwPx, y, cwPx, chPx); }
       }
       offx.putImageData(img, 0, 0);
       ctx.globalCompositeOperation = 'source-in';
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(off, 0, 0, cols, rows, 0, 0, cols*CW, rows*CH);
+      ctx.drawImage(off, 0, 0, cols, rows, 0, 0, cols*cwPx, rows*chPx);
       ctx.globalCompositeOperation = 'source-over';
     }
 
