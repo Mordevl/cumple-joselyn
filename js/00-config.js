@@ -54,7 +54,7 @@ const SECCIONES = [
     carpeta: 'sofa',
     titulo: 'El evento del sofá',
     fecha: '',
-    texto: 'El famoso evento del sofá. No hace falta decir más: tú y yo sabemos.',
+    texto: 'El primer evento del sofá que fui y los mejores días de este año.',
     fotos: 8,
     pies: []
   }
